@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+
+    <record id="action_all_maternity_leave" model="ir.actions.act_window">
+        <field name="name">All Maternity Leave</field>
+        <field name="res_model">hr.leave</field>
+        <field name="view_mode">list,kanban,form,calendar,activity</field>
+        <field name="search_view_id" ref="hr_holidays.hr_leave_view_search_manager"/>
+        <field name="domain" eval="[('holiday_status_id', '=', ref('hr_leave_type_maternity_generic'))]"/>
+        <field name="context" eval="{'default_holiday_status_id': ref('hr_leave_type_maternity_generic'), 'hide_employee_name': 0}"/>
+    </record>
+
+    <record id="action_all_paternity_leave" model="ir.actions.act_window">
+        <field name="name">All Paternity Leave</field>
+        <field name="res_model">hr.leave</field>
+        <field name="view_mode">list,kanban,form,calendar,activity</field>
+        <field name="search_view_id" ref="hr_holidays.hr_leave_view_search_manager"/>
+        <field name="domain" eval="[('holiday_status_id', '=', ref('hr_leave_type_paternity_generic'))]"/>
+        <field name="context" eval="{'default_holiday_status_id': ref('hr_leave_type_paternity_generic'), 'hide_employee_name': 0}"/>
+    </record>
+
+
+    <record id="action_my_maternity_leave" model="ir.actions.act_window">
+        <field name="name">Maternity Leave</field>
+        <field name="res_model">hr.leave</field>
+        <field name="view_mode">calendar,list,form,activity</field>
+        <field name="search_view_id" ref="hr_holidays.hr_leave_view_search_my"/>
+        <field name="domain">[('user_id', '=', uid), ('holiday_status_id.name', '=', 'Maternity Leave')]</field>
+        <field name="context" eval="{'default_holiday_status_id': ref('hr_leave_type_maternity_generic'), 'search_default_year': 1}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Keep track of your maternity leave requests.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_my_paternity_leave" model="ir.actions.act_window">
+        <field name="name">Paternity Leave</field>
+        <field name="res_model">hr.leave</field>
+        <field name="view_mode">calendar,list,form,activity</field>
+        <field name="search_view_id" ref="hr_holidays.hr_leave_view_search_my"/>
+        <field name="domain">[('user_id', '=', uid), ('holiday_status_id.name', '=', 'Paternity Leave')]</field>
+        <field name="context" eval="{'default_holiday_status_id': ref('hr_leave_type_paternity_generic'), 'search_default_year': 1}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Keep track of your paternity leave requests.
+            </p>
+        </field>
+    </record>
+
+        <record id="action_team_time_off" model="ir.actions.act_window">
+        <field name="name">Team Time Off</field>
+        <field name="res_model">hr.leave</field>
+        <field name="view_mode">calendar,list,form,activity</field>
+        <field name="search_view_id" ref="hr_holidays.hr_leave_view_search_my"/>
+        <field name="domain">[('user_id', '=', uid), ('holiday_status_id.name', '=', 'Team Time Off')]</field>
+        <field name="context" eval="{'default_holiday_status_id': ref('hr_leave_type_paternity_generic'), 'search_default_year': 1}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Keep track of your Team Time Off requests.
+            </p>
+        </field>
+    </record>
+
+</odoo>

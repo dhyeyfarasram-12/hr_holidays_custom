@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+
+    <!-- Rebrand the app itself -->
+    <record id="hr_holidays.menu_hr_holidays_root" model="ir.ui.menu">
+        <field name="name">Leave Management</field>
+    </record>
+
+    <!-- Drop the "Overview" tab -->
+    <delete id="hr_holidays.menu_hr_holidays_dashboard" model="ir.ui.menu"/>
+
+    <!-- "My Time Off" dropdown additions -->
+    <menuitem
+        id="menu_open_my_paternity_leave"
+        name="Paternity Leave"
+        parent="hr_holidays.menu_hr_holidays_my_leaves"
+        action="action_my_paternity_leave"
+        sequence="4"/>
+
+    <menuitem
+        id="menu_open_my_maternity_leave"
+        name="Maternity Leave"
+        parent="hr_holidays.menu_hr_holidays_my_leaves"
+        action="action_my_maternity_leave"
+        sequence="5"/>
+
+    <!-- Rename the "Management" tab to "Leave Management" -->
+    <record id="hr_holidays.menu_hr_holidays_management" model="ir.ui.menu">
+        <field name="name">Leave Management</field>
+    </record>
+
+    <delete id="hr_holidays.menu_open_department_leave_approve" model="ir.ui.menu"/>
+    <delete id="hr_holidays.hr_holidays_menu_manager_approve_allocations" model="ir.ui.menu"/>
+
+    <menuitem
+        id="menu_open_team_time_off"
+        name="Team Time Off"
+        parent="hr_holidays.menu_hr_holidays_management"
+        action="action_team_time_off"
+        sequence="4"
+    />
+
+    <menuitem
+        id="menu_open_team_leave_allocation"
+        name="Team Leave Allocation"
+        parent="hr_holidays.menu_hr_holidays_management"
+        action="action_team_time_off"
+        sequence="5"
+    />
+
+    <delete id="hr_holidays.menu_hr_holidays_balance" model="ir.ui.menu"/>
+
+    <menuitem
+        id="menu_open_utilization_report"
+        name="Utilization Report"
+        parent="hr_holidays.menu_hr_holidays_report"
+        action="action_time_off_utilization"
+        sequence="4"
+    />
+    <menuitem
+        id="menu_open_leave_balance"
+        name="Leave Balance"
+        parent="hr_holidays.menu_hr_holidays_report"
+        action="hr_holidays.action_hr_holidays_by_employee_and_type_report"
+        sequence="5"
+    />
+
+
+
+
+    <!-- New top-level tabs -->
+    <menuitem
+        id="menu_all_maternity_leave"
+        name="All Maternity Leave"
+        parent="hr_holidays.menu_hr_holidays_root"
+        action="action_all_maternity_leave"
+        groups="hr_holidays.group_hr_holidays_responsible"
+        sequence="6"/>
+
+    <menuitem
+        id="menu_all_paternity_leave"
+        name="All Paternity Leave"
+        parent="hr_holidays.menu_hr_holidays_root"
+        action="action_all_paternity_leave"
+        groups="hr_holidays.group_hr_holidays_responsible"
+        sequence="7"/>
+
+</odoo>
